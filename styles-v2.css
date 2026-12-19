@@ -1,0 +1,130 @@
+/* StateFlow project page, trial restyle ("v2").
+   Loaded after styles.css by the pages that tools/build_v2.py writes; styles.css and the other pages are not touched.
+   Same palette, type and section structure. What changes: the top of the page, the state of the resource links,
+   orientation in the header, spacing between sections, a legend for the water-level charts, the footer. */
+
+html { color-scheme: dark; }
+.paper-figure, .stam-stage { color-scheme: light; }
+::selection { background: var(--seen); color: var(--ink); }
+p { text-wrap: pretty; }
+
+/* Header: clear over the title at the top of the page, a bar once the page scrolls.
+   The small brand would repeat the large title, so it waits until the title has scrolled away.
+   Both states need enhance-v2.js (it sets .v2-js on <html>); without it the header stays the plain bar. */
+
+.site-header { transition: background-color 0.25s, border-color 0.25s; }
+.v2-js .site-header:not(.is-scrolled) { background: transparent; backdrop-filter: none; border-bottom-color: transparent; }
+.v2-js .site-header .brand { opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s; }
+.v2-js .site-header.has-brand .brand { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+.nav-links a { transition: color 0.15s, box-shadow 0.15s; }
+.nav-links a[aria-current="true"] { color: var(--bone); box-shadow: inset 0 -2px 0 var(--seen); }
+
+/* Top of the page */
+
+body { background-image: radial-gradient(1100px 460px at 50% -80px, rgba(243, 154, 61, 0.085), transparent 72%); background-repeat: no-repeat; }
+
+.hero { padding-top: clamp(12px, 1.6vw, 24px); padding-bottom: clamp(44px, 5.6vw, 78px); row-gap: clamp(24px, 2.8vw, 38px); }
+
+/* The mark under the name is the page's sight line, as in the icon: seen, out of sight, seen again. */
+.paper-name { display: inline-block; position: relative; padding-bottom: 0.22em; }
+.paper-name::after {
+  /* Sizes follow the size of the name: a ring where the state is first seen, a solid stretch, five dashes, a solid stretch, a dot at the return. */
+  --t: max(3px, 0.036em);
+  --cap: max(11px, 0.14em);
+  --dash: max(5px, 0.08em);
+  --mid: calc(var(--dash) * 9);
+  --gap: calc(var(--dash) * 1.5);
+  --solid: calc(50% - var(--mid) / 2 - var(--gap) * 1.5 - var(--cap));
+  content: ""; position: absolute; left: 0.05em; right: 0.05em; bottom: 0; height: var(--cap);
+  background:
+    radial-gradient(circle closest-side, transparent 0 44%, var(--seen) 54% 91%, transparent 100%) left center / var(--cap) var(--cap) no-repeat,
+    radial-gradient(circle closest-side, var(--seen) 0 91%, transparent 100%) right center / var(--cap) var(--cap) no-repeat,
+    linear-gradient(var(--seen), var(--seen)) calc(var(--cap) + var(--gap) * 0.5) center / var(--solid) var(--t) no-repeat,
+    repeating-linear-gradient(90deg, var(--unseen) 0 var(--dash), transparent var(--dash) calc(var(--dash) * 2)) center / var(--mid) var(--t) no-repeat,
+    linear-gradient(var(--seen), var(--seen)) right calc(var(--cap) + var(--gap) * 0.5) center / var(--solid) var(--t) no-repeat;
+}
+.paper-sub { margin-top: clamp(12px, 1.4vw, 20px); }
+.byline { margin-top: clamp(18px, 2vw, 26px); }
+.resource-row { margin-top: clamp(16px, 1.8vw, 24px); }
+
+/* Resource links say what state they are in: a solid orange outline is there to open,
+   a dashed grey one is not out yet (the page's code for "out of sight"). */
+.resource { border-width: 1.5px; padding: 9px 20px; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+a.resource { border-color: var(--seen); }
+a.resource:hover, a.resource:focus-visible { background: var(--seen); border-color: var(--seen); color: var(--ink); }
+.resource { white-space: nowrap; }
+.resource.is-pending { border-style: dashed; border-color: color-mix(in srgb, var(--unseen) 75%, transparent); cursor: default; }
+
+.hero-pick { opacity: 0.72; transition: opacity 0.15s; }
+
+/* Sections sit closer together */
+
+.section { padding-top: clamp(48px, 6.2vw, 88px); padding-bottom: clamp(48px, 6.2vw, 88px); }
+
+/* Motivation: the outline of the StateFlow card goes all the way round (an inset shadow is covered by the video),
+   and the charts get a legend where the reader meets them. */
+.compare-cell.is-ours { box-shadow: 0 0 0 2px var(--seen); }
+.compare-cell.is-ours .compare-body h3 { color: var(--seen); }
+.chart-legend { margin: -6px 0 16px; gap: 6px 22px; }
+.legend-item { display: inline-flex; align-items: center; gap: 8px; }
+.legend-curve { display: inline-block; width: 30px; height: 3px; border-radius: 2px; background: var(--curve); }
+.legend-band { display: inline-block; width: 22px; height: 14px; border-radius: 3px; background: rgba(154, 135, 116, 0.34); }
+
+/* Gallery: a clip opens larger on a click; say so on hover, and always where there is no hover. */
+.demo-card .player-frame::after {
+  content: ""; position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(27, 21, 17, 0.74) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 4H4v4M12 4h4v4M16 12v4h-4M4 12v4h4' fill='none' stroke='%23f4eadc' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  opacity: 0; transition: opacity 0.15s; pointer-events: none;
+}
+.demo-card:hover .player-frame::after, .demo-card:focus-visible .player-frame::after { opacity: 1; }
+@media (hover: none) { .demo-card .player-frame::after { opacity: 0.85; } }
+
+/* Footer: the resource links again, for a reader who has reached the end */
+
+.site-footer { display: block; padding-top: 30px; padding-bottom: 34px; }
+.footer-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+.footer-main .brand { color: var(--bone); }
+.site-footer .resource-row { margin-top: 0; justify-content: flex-start; gap: 10px; }
+.site-footer .resource { padding: 6px 15px; font-size: 14px; }
+.site-footer .resource svg { width: 16px; height: 16px; }
+.site-footer .resource small { font-size: 12px; }
+.footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+
+/* Narrow screens */
+
+@media (max-width: 800px) {
+  /* Four links as two even rows instead of a ragged three and one */
+  .resource-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 500px; }
+  .hero-head .resource-row { margin-left: auto; margin-right: auto; }
+  .resource-row li { display: grid; }
+  .resource { justify-content: center; }
+  .site-footer .resource-row { max-width: 470px; flex: 1 1 100%; }
+}
+
+@media (max-width: 620px) {
+  /* Section links stay within reach on a phone; the brand gives them its room. */
+  .site-header { justify-content: center; padding-top: 10px; padding-bottom: 10px; }
+  .site-header .brand { display: none; }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  /* "coming soon" is cut to "soon" so that two links fit side by side */
+  .resource-row, .site-footer .resource-row { gap: 8px; max-width: 350px; }
+  .resource, .site-footer .resource { gap: 6px; padding: 8px 8px; font-size: 14px; white-space: nowrap; }
+  .resource svg { width: 16px; height: 16px; }
+  .resource small { font-size: 12px; }
+  .wide-only { display: none; }
+
+  .chart-legend { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The one moment of motion that is not asked for: the mark under the name is drawn once, start to return. */
+  .paper-name::after { animation: v2-draw 1.5s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both; }
+}
+@keyframes v2-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-header .brand, .nav-links a, .resource, .hero-pick, .demo-card .player-frame::after { transition: none; }
+}

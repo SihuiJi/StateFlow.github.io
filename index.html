@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StateFlow is a video world model for out-of-sight state evolution: it predicts how previously observed states have progressed by the time they return to view.">
+  <meta name="theme-color" content="#1b1511">
+  <title>StateFlow: out-of-sight state evolution for video world models</title>
+  <link rel="icon" href="assets/icons/stateflow.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-v2.css">
+  <script>document.documentElement.classList.add("v2-js");</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="StateFlow home">
+      <img class="brand-mark" src="assets/icons/stateflow.svg" width="30" height="30" alt="">
+      <span>StateFlow</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#motivation">Motivation</a>
+      <a href="#framework">Framework</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#comparisons">Comparisons</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-head">
+        <p class="paper-title"><span class="paper-name">StateFlow</span> <span class="paper-sub">Modeling <span class="nobr">Out-of-Sight</span> State Evolution of Video World Model</span></p>
+        <div class="byline">
+          <p class="authors"><span class="author"><a href="https://sihuiji.github.io/" target="_blank" rel="noopener">Sihui Ji</a><sup>1</sup></span>, <span class="author"><a href="https://stevewongv.github.io/" target="_blank" rel="noopener">Tianyu Wang</a><sup>2</sup></span>, <span class="author"><a href="https://www.shaotengliu.com/" target="_blank" rel="noopener">Shaoteng Liu</a><sup>2</sup></span>, <span class="author"><a href="https://chongjiange.github.io/" target="_blank" rel="noopener">Chongjian Ge</a><sup>2</sup></span>, <span class="author"><a href="https://elegantlin.github.io/" target="_blank" rel="noopener">Zonglin Di</a><sup>2</sup></span>, <span class="author"><a href="https://sites.google.com/site/zhelin625/" target="_blank" rel="noopener">Zhe Lin</a><sup>2</sup></span>, <span class="author"><a href="https://hszhao.github.io/" target="_blank" rel="noopener">Hengshuang Zhao</a><sup>1</sup></span></p>
+          <p class="affiliations"><span class="affiliation"><sup>1</sup>The University of Hong Kong</span> <span class="affiliation"><sup>2</sup>Adobe Research</span></p>
+          <ul class="resource-row" aria-label="Paper resources">
+            <li><span class="resource is-pending" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4M9 12h6M9 16h6"/></svg><span>arXiv</span><small><span class="wide-only">coming </span>soon</small></span></li><li><a class="resource" href="https://github.com/adobe-research/StateFlow" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18-6-6 6-6M15 6l6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a></li><li><span class="resource is-pending" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span>Dataset</span><small><span class="wide-only">coming </span>soon</small></span></li><li><span class="resource is-pending" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></svg><span>Benchmark</span><small><span class="wide-only">coming </span>soon</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title">The world keeps evolving while the camera looks away.</h1>
+        <p class="hero-deck">Most video world models keep a static scene and lose track of how it evolves out of sight. StateFlow predicts how previously observed states have progressed by the time they return to view, with plausible state evolution and consistent static attributes.</p>
+        <div class="hero-picks" role="group" aria-label="Choose a clip" data-hero-picks></div>
+      </div>
+
+      <div class="hero-stage" id="hero-stage">
+        <div class="player" data-player="hero">
+          <div class="player-frame">
+            <video muted playsinline preload="metadata" aria-label="3D reconstruction of a StateFlow output with the camera, its view and the moving subject; the generated video is shown in the inset"></video>
+          </div>
+          <div class="sightline-slot" data-sightline></div>
+        </div>
+        <div class="hero-controls">
+          <p class="legend"><span class="legend-solid"></span>subject in sight <span class="legend-dash"></span>subject out of sight</p>
+          <button class="ghost-button" type="button" data-hero-toggle aria-pressed="false">Pause</button>
+        </div>
+        <p class="hero-note">Each clip is a StateFlow output (inset) with a 3D reconstruction of it. The camera's view turns grey while a subject is outside it, and that subject is drawn as a dashed outline until it is seen again.</p>
+      </div>
+    </section>
+
+    <section class="section" id="motivation" aria-labelledby="motivation-title">
+      <div class="section-head split">
+        <h2 id="motivation-title">Motivation: <span class="h-sub">Existing world models fail at out-of-sight state evolution</span></h2>
+        <p>A beaker fills from a thin stream while a 30-second camera path looks away from it twice. Given the same two-second input video, prompt and trajectory, seven existing models freeze the water level, lose the beaker, or bring back a different one. Only StateFlow returns to a level that has kept rising. Each curve is the water level measured in that model's own output.</p>
+      </div>
+      <div class="compare" data-compare>
+        <div class="compare-bar">
+          <button class="solid-button" type="button" data-compare-play>Play all eight</button>
+          <div class="sightline-slot" data-compare-line></div>
+          <output class="clock" data-compare-clock>0.0 s</output>
+        </div>
+        <p class="legend chart-legend"><span class="legend-item"><span class="legend-curve"></span>water level in that model's video</span> <span class="legend-item"><span class="legend-band"></span>camera looks away from the beaker</span></p>
+        <div class="compare-grid" data-compare-grid></div>
+        <p class="chart-note">Shaded bands mark when the planned camera path looks away from the beaker; a dotted stretch of curve bridges the time the beaker is out of view. A curve stops where the beaker disappears from that model's video and never comes back, or where the water surface can no longer be read. ReMind and HyDRA were trained on short videos and on rendered data respectively, and break down on this long real-world case. Water level is the height of the surface between the base and the rim, read from the frames.</p>
+      </div>
+    </section>
+
+    <section class="section" id="framework" aria-labelledby="framework-title">
+      <div class="section-head split">
+        <h2 id="framework-title">Overall Framework: <span class="h-sub">A memory that keeps evidence across space and time, and a two-stage curriculum that teaches the model to use it</span></h2>
+        <p>StateFlow is an end-to-end, chunk-wise autoregressive video diffusion model controlled by camera trajectory and text. At each rollout step it generates the next chunk from a short-term context and a long-term memory.</p>
+      </div>
+      <figure class="paper-figure">
+        <a class="figure-link" href="assets/figures/method_v7.webp" target="_blank" rel="noopener" aria-label="Open the figure at full size"><img src="assets/figures/method_v7.webp" width="2600" height="1217" loading="lazy" decoding="async" alt="Overview of StateFlow. Space-Time Aware Memory selects a fixed number of long-term memory frames from a global bank; with the short-term context they condition an autoregressive diffusion transformer that predicts the next chunk. Training has two stages: video-splicing pretraining and camera-revisit fine-tuning."></a>
+      </figure>
+      <div class="method-notes">
+        <article>
+          <h3>Memory Design: <span class="h-sub">Space-Time Aware Memory</span></h3>
+          <p>Every generated frame is stored with its camera pose and frame index. Before each chunk, a fixed number of memory frames is chosen to cover the history as widely as possible in a joint space of camera position, orientation and time. Coverage over poses keeps the scene consistent; coverage over time keeps the evidence of how the state was changing. Each memory frame keeps its original frame index in the temporal positional encoding, so the model knows how much time has passed since that observation.</p>
+          <p class="more"><a href="#memory-selection">How the memory frames are selected</a></p>
+        </article>
+        <article>
+          <h3>Training Curriculum: <span class="h-sub">Video-splicing pretraining, then camera-revisit fine-tuning</span></h3>
+          <p>Stage one is video-splicing pretraining: ordinary videos of state changes have their middle replaced by an unrelated clip, which imitates looking away and covers diverse types of state evolution at scale. Stage two is camera-revisit fine-tuning on StateFlowData, which teaches the model to generate smooth, consistent video along trajectories that look away and return.</p>
+          <p class="more"><a href="#dataset">What StateFlowData contains</a></p>
+        </article>
+      </div>
+
+      <div class="stam detail" id="memory-selection" data-stam>
+        <div class="detail-head">
+          <h3>Space-Time Coverage-maximizing Memory Selection: <span class="h-sub">Which frames does the memory keep at each step?</span></h3>
+          <p>A toy look-away-and-return rollout, replayed chunk by chunk with two selection rules. A car drives across the frame while the camera walks along with it and twice turns away. Both rules see the same bank of older frames and may keep five of them. Retrieval-based memory keeps the frames whose view overlaps the current one most. Space-Time Aware Memory keeps the frames that represent the whole bank in camera position, orientation and time.</p>
+        </div>
+        <div class="stam-stage">
+          <div class="stam-scroll">
+            <canvas id="view" width="1680" height="788" tabindex="0" aria-label="Two animated scenes side by side, retrieval-based memory and Space-Time Aware Memory, each with camera frusta and a table of the memory frames selected at every rollout step"></canvas>
+          </div>
+          <div class="stam-controls">
+            <button id="prev" type="button" aria-label="Previous step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h2.4v14H4zM17 3.4v13.2L7.6 10z"/></svg></button>
+            <button id="play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.8v14.4L17 10z"/></svg><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"/></svg></button>
+            <button id="next" type="button" aria-label="Next step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.6 3H16v14h-2.4zM3 3.4v13.2L12.4 10z"/></svg></button>
+            <input id="seek" type="range" min="0" max="1" value="0" aria-label="Position in the rollout">
+            <span id="clock"></span>
+            <label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+          </div>
+          <p class="stam-hint">Click a row of either table to jump to that step. With the player focused, Space plays or pauses and the left and right arrow keys move one step.</p>
+          <p class="stam-status" data-stam-status>Loading the player.</p>
+        </div>
+      </div>
+
+      <div class="detail" id="dataset">
+        <div class="detail-head">
+          <h3>StateFlowData: <span class="h-sub">Camera revisits paired with evolving states</span></h3>
+          <p>The fine-tuning set holds about 600k clips that pair camera motion with evolving states, most of them built so that the camera looks away from a changing subject and comes back. Samples from its four sources are shown here. Hover over a clip or tap it to play.</p>
+        </div>
+        <div class="dataset" data-dataset></div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head split">
+        <h2 id="gallery-title">Gallery: <span class="h-sub">Watch the world change out of sight</span></h2>
+        <p>All clips are StateFlow outputs, grouped by the kind of state change. Under each one, the line turns dashed while the subject is out of view. Hover to play, or open a clip to scrub through it.</p>
+      </div>
+      <div class="gallery" data-gallery></div>
+    </section>
+
+    <section class="section" id="comparisons" aria-labelledby="comparisons-title">
+      <div class="section-head split">
+        <h2 id="comparisons-title">More Comparisons: <span class="h-sub">StateFlow and existing world models on more kinds of state change</span></h2>
+        <p>Within a case, every model gets the same two-second input video, prompt and camera trajectory, and every clip is cut to the same length. Play a case to run its clips in sync. The line turns dashed while the subject is out of view in the StateFlow clip.</p>
+      </div>
+      <div class="cmp" data-comparisons></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand" href="#top"><img class="brand-mark" src="assets/icons/stateflow.svg" width="30" height="30" alt=""><span>StateFlow</span></a>
+      <ul class="resource-row" aria-label="Paper resources"><li><span class="resource is-pending" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4M9 12h6M9 16h6"/></svg><span>arXiv</span><small><span class="wide-only">coming </span>soon</small></span></li><li><a class="resource" href="https://github.com/adobe-research/StateFlow" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18-6-6 6-6M15 6l6 6-6 6M14 4l-4 16"/></svg><span>Code</span></a></li><li><span class="resource is-pending" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span>Dataset</span><small><span class="wide-only">coming </span>soon</small></span></li><li><span class="resource is-pending" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></svg><span>Benchmark</span><small><span class="wide-only">coming </span>soon</small></span></li></ul>
+    </div>
+    <div class="footer-base">
+      <p>Modeling out-of-sight state evolution of video world models.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog class="video-dialog" aria-label="Expanded clip">
+    <div class="dialog-head">
+      <button class="ghost-button" type="button" data-dialog-close>Close</button>
+    </div>
+    <div class="player" data-player="dialog">
+      <div class="player-frame">
+        <video muted playsinline loop preload="metadata"></video>
+        <p class="sight-chip" data-chip>In sight</p>
+      </div>
+      <div class="sightline-slot" data-sightline></div>
+    </div>
+    <button class="ghost-button" type="button" data-dialog-toggle>Pause</button>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="enhance-v2.js"></script>
+</body>
+</html>
