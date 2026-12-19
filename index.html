@@ -23,7 +23,7 @@
       <span>StateFlow</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#video">Video</a>
+      <a href="#video">Demo Video</a>
       <a href="#motivation">Motivation</a>
       <a href="#framework">Framework</a>
       <a href="#gallery">Gallery</a>
@@ -66,30 +66,15 @@
 
     <section class="section" id="video" aria-labelledby="video-title">
       <div class="section-head split">
-        <h2 id="video-title">Video: <span class="h-sub">StateFlow in four minutes</span></h2>
-        <p>A narrated overview: five typical cases, why existing world models fail, more results, the method and a comparison. English and Chinese subtitles are available in the player.</p>
+        <h2 id="video-title">Demo Video: <span class="h-sub">StateFlow in four minutes, with English and Chinese subtitles</span></h2>
+        <p>A narrated overview: five typical cases, why existing world models fail, more results, the method and a comparison.</p>
       </div>
-      <div class="video-embed" data-youtube="epJq49fUj64">
-        <button class="video-embed-play" type="button" aria-label="Play the StateFlow video">
-          <img src="assets/posters/intro-video.jpg" width="1280" height="720" alt="Title card of the StateFlow video" loading="lazy">
-          <span class="video-embed-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.5v13l10.5-6.5Z"/></svg></span>
-        </button>
+      <div class="video-embed">
+        <video controls playsinline preload="none" poster="assets/posters/intro-video.jpg" aria-label="StateFlow demo video with English and Chinese subtitles">
+          <source src="assets/videos/intro-video.mp4" type="video/mp4">
+        </video>
       </div>
-      <p class="video-embed-note">Plays from YouTube. <a href="https://youtu.be/epJq49fUj64" target="_blank" rel="noopener">Open it on YouTube</a></p>
-      <script>
-        (function () {
-          var box = document.querySelector(".video-embed[data-youtube]");
-          box.querySelector("button").addEventListener("click", function () {
-            var frame = document.createElement("iframe");
-            frame.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.youtube + "?autoplay=1&rel=0";
-            frame.title = "StateFlow video";
-            frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            frame.allowFullscreen = true;
-            frame.referrerPolicy = "strict-origin-when-cross-origin";
-            box.replaceChildren(frame);
-          });
-        })();
-      </script>
+      <p class="video-embed-note">Also on <a href="https://youtu.be/epJq49fUj64" target="_blank" rel="noopener">YouTube</a>, with switchable subtitles.</p>
     </section>
 
     <section class="section" id="motivation" aria-labelledby="motivation-title">
