@@ -23,6 +23,7 @@
       <span>StateFlow</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#video">Video</a>
       <a href="#motivation">Motivation</a>
       <a href="#framework">Framework</a>
       <a href="#gallery">Gallery</a>
@@ -61,6 +62,34 @@
         </div>
         <p class="hero-note">Each clip is a StateFlow output (inset) with a 3D reconstruction of it. The camera's view turns grey while a subject is outside it, and that subject is drawn as a dashed outline until it is seen again.</p>
       </div>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="section-head split">
+        <h2 id="video-title">Video: <span class="h-sub">StateFlow in four minutes</span></h2>
+        <p>A narrated overview: five typical cases, why existing world models fail, more results, the method and a comparison. English and Chinese subtitles are available in the player.</p>
+      </div>
+      <div class="video-embed" data-youtube="epJq49fUj64">
+        <button class="video-embed-play" type="button" aria-label="Play the StateFlow video">
+          <img src="assets/posters/intro-video.jpg" width="1280" height="720" alt="Title card of the StateFlow video" loading="lazy">
+          <span class="video-embed-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.5v13l10.5-6.5Z"/></svg></span>
+        </button>
+      </div>
+      <p class="video-embed-note">Plays from YouTube. <a href="https://youtu.be/epJq49fUj64" target="_blank" rel="noopener">Open it on YouTube</a></p>
+      <script>
+        (function () {
+          var box = document.querySelector(".video-embed[data-youtube]");
+          box.querySelector("button").addEventListener("click", function () {
+            var frame = document.createElement("iframe");
+            frame.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.youtube + "?autoplay=1&rel=0";
+            frame.title = "StateFlow video";
+            frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            box.replaceChildren(frame);
+          });
+        })();
+      </script>
     </section>
 
     <section class="section" id="motivation" aria-labelledby="motivation-title">

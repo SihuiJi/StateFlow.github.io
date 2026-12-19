@@ -362,3 +362,17 @@ h3 { font: 600 20px/1.25 var(--display); letter-spacing: -0.01em; }
   html { scroll-behavior: auto; }
   .demo-card .player-frame { transition: none; }
 }
+
+/* Video section (named page): poster with a play button, replaced by the player on click */
+.video-embed { position: relative; max-width: 1040px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.video-embed-play { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.video-embed-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-embed-icon { position: absolute; left: 50%; top: 87%; width: 84px; height: 84px; margin: -42px 0 0 -42px; display: grid; place-items: center; border-radius: 50%; background: var(--seen); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); transition: transform 0.15s; }
+.video-embed-icon svg { width: 38px; height: 38px; fill: #1b1511; }
+.video-embed-play:hover .video-embed-icon, .video-embed-play:focus-visible .video-embed-icon { transform: scale(1.08); }
+.video-embed-play:focus-visible { outline: 3px solid var(--seen); outline-offset: -3px; }
+.video-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-embed-note { max-width: 1040px; margin: 12px auto 0; font-size: 14px; color: var(--muted); }
+.video-embed-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .video-embed-icon { transition: none; } }
+@media (max-width: 600px) { .video-embed-icon { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .video-embed-icon svg { width: 28px; height: 28px; } }
