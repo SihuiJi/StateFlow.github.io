@@ -6,7 +6,7 @@ Live page: https://sihuiji.github.io/StateFlow.github.io/
 
 Paper: https://arxiv.org/pdf/2612.31529
 
-Code: https://github.com/adobe-research/StateFlow
+Code: https://github.com/SihuiJi/StateFlow
 
 Weights: https://huggingface.co/zjuJish/StateFlow
 
